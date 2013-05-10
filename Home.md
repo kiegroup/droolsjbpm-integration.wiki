@@ -1,4 +1,4 @@
 Documentation for the kie-services-remote API
 
-- [Rest API](Rest-API)
-- [JMS API](JMS-API)
+- [Rest API](wiki/Rest-API)
+- [JMS API](wiki/JMS-API)
