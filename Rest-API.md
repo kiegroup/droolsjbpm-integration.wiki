@@ -2,7 +2,7 @@
        runtime
           {id: [a-zA-Z0-9-]+}             // deploymentId
               process
-                  {id: \\d}
+                  {id: [a-zA-Z0-9-]+}
                       start               * start process [POST]
                   instance
                       {id: \\d}           * process instance details [GET]
