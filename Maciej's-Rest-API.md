@@ -1,5 +1,5 @@
 ## Deployments    
-- /rest/deployments - [GET]`    
+- `/rest/deployments - [GET]`    
 returns list of deployment ids (optionally some dto that includes more info about it like what we display on UI)    
 - `/rest/deployment/{deploymentId} - [GET]`
 details about given deployment, like number of process, rules, etc    
