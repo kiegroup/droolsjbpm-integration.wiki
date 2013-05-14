@@ -21,7 +21,8 @@
 
 
 
-    http://server.address:port/{application-id}/rest/
+ http://server.address:port/{application-id}/rest/
+    runtime
       {id: [a-zA-Z0-9-]+}                 // domain [DomainResource]
           session                         // ksession 
               process
