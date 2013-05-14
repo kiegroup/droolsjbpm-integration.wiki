@@ -18,3 +18,31 @@
               activate                    * activate task (taskId as query param.. )
               claim                       * claim task
               // etc.. 
+
+
+
+    http://server.address:port/{application-id}/rest/
+      {id: [a-zA-Z0-9-]+}                 // domain [DomainResource]
+          session                         // ksession 
+              process
+                  {id: \\d}
+                      start               * start process [POST]
+                  instance
+                      {id: \\d}           * process instance details [GET]
+                           signal         * signal event [POST]
+                           abort          * abort process instance [POST]
+              signal                      
+                  {id: [a-zA-Z0-9-]+}     * signal event [POST]
+              workitem
+                  {id: \\d}
+                      complete            * complete work item [POST]
+                      abort               * abort work item [POST]
+              execute                     * execute the given command [POST]
+      
+          task                            // task
+              {id: \\d+}                  * task details [GET]
+                  activate                    * activate task (taskId as query param.. )
+                  claim                       * claim task [POST]
+                  // etc..
+                  query                       * get tasks as (various queries based on params) [GET]
+                  execute                     * execute the given command [POST]
