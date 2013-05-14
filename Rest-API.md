@@ -39,9 +39,9 @@
                       abort               * abort work item [POST]
               execute                     * execute the given command [POST]
       
-          task                            * task query, params as url parameters [GET]
-              {id: \\d+}                  * task details [GET]
-                  activate                    * activate task (taskId as query param.. )
-                  claim                       * claim task [POST]
-                  // etc..
-                  execute                     * execute the given command [POST]
+       task                            * task query, params as url parameters [GET]
+           {id: \\d+}                  * task details [GET]
+               activate                    * activate task (taskId as query param.. )
+               claim                       * claim task [POST]
+               // etc..
+               execute                     * execute the given command [POST]
