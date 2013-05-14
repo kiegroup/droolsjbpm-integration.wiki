@@ -53,14 +53,14 @@ undeploys given deployment
  claims the given task by the currently logged in user    
 - `/rest/deployment/{deploymentId}/task/instance/{taskId}/release - [POST]`    
  releases given task by currently logged in user    
-- `/rest/deployment/{deploymentId}/task/instance/{taskId}/start - [POST]    
-- `/rest/deployment/{deploymentId}/task/instance/{taskId}/stop - [POST]    
+- `/rest/deployment/{deploymentId}/task/instance/{taskId}/start - [POST]`    
+- `/rest/deployment/{deploymentId}/task/instance/{taskId}/stop - [POST]`    
 - `/rest/deployment/{deploymentId}/task/instance/{taskId}/complete - [POST]`    
  completes given task by currently logged in user with results given as part of POST body    
-- `/rest/deployment/{deploymentId}/task/instance/{taskId}/abort - [POST]    
-- `/rest/deployment/{deploymentId}/task/instance/{taskId}/skip - [POST]    
-- `/rest/deployment/{deploymentId}/task/instance/{taskId}/exit - [POST]    
-- `/rest/deployment/{deploymentId}/task/instance/{taskId}/fail - [POST]    
+- `/rest/deployment/{deploymentId}/task/instance/{taskId}/abort - [POST]`    
+- `/rest/deployment/{deploymentId}/task/instance/{taskId}/skip - [POST]`    
+- `/rest/deployment/{deploymentId}/task/instance/{taskId}/exit - [POST]`    
+- `/rest/deployment/{deploymentId}/task/instance/{taskId}/fail - [POST]`    
 .... other life cycle methods
 - `/rest/deployment/{deploymentId}/task/instances/potentialOwners?potOwner=... - [GET]`    
  get tasks by potential owners    
