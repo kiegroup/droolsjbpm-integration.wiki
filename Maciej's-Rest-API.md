@@ -1,5 +1,5 @@
 1. Deployments    
-    /rest/deployments - [GET] - returns list of deployment ids (optionally some dto that includes more info about it like what we display on UI)    
+    `/rest/deployments` - [GET] - returns list of deployment ids (optionally some dto that includes more info about it like what we display on UI)    
     /rest/deployment/{deploymentId} - [GET] - details about given deployment, like number of process, rules, etc    
     /rest/deployment - [POST] - deploys new deployment unit given as part of POST body - GAV    
     /rest/deployment/{deploymentId} - [DELETE] - undeploys given deployment    
