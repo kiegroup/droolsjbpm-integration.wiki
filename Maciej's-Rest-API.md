@@ -1,4 +1,4 @@
-1. Deployments    
+## Deployments    
 `/rest/deployments - [GET]`    
 - returns list of deployment ids (optionally some dto that includes more info about it like what we display on UI)    
 `/rest/deployment/{deploymentId} - [GET]`
@@ -8,7 +8,7 @@
 `/rest/deployment/{deploymentId} - [DELETE]`
 - undeploys given deployment    
 
-2. Processes    
+## Processes    
 /rest/{deploymentId}/processes - [GET] - returns list of process definition ids    
 /rest/{deploymentId}/process/{processDefId} - [POST] - starts new process instance of given process definition id - POST body should contain parameters if any    
 /rest/{deploymentId}/process/instances - [GET] - returns list of process instance ids that are known to the engine - from history log - by default only active but other statuses can be controlled by query parameters    
@@ -24,8 +24,7 @@
 /rest/{deploymentId}/process/instance/{processInstanceId}/workitem/{workitemId} - [POST] - complete work item with given id and result given as POST body    
 /rest/{deploymentId}/process/instance/{processInstanceId}/workitem/{workitemId} - [DELETE] - aborts work item with given id    
 
-
-3. Tasks
+## Tasks
 /rest/{deploymentId}/task/instances - [GET] - list all tasks available for given user - user is taken from authentication context and additional parameters (like paging etc) can be given as query parameters    
 /rest/{deploymentId}/task/instance/process/{processInstanceId} - [GET] - returns list of tasks for given process instance id    
 /rest/{deploymentId}/task/instance/workitem/{workItemId} - [GET] - returns task for given work item id    
@@ -51,7 +50,7 @@ every query method would accept set of query params that would do:
 ... more methods from task service such as add comment, add attachment, I guess we should have a way to get the task form but might not be a direct need for it.    
 
 
-4. Runtime (optional if we at all need it as REST API)    
+## Runtime (optional if we at all need it as REST API)    
 /rest/{deploymentId}/runtime/listeners - [GET] - returns listeners registered on given runtime manager for deployment id    
 /rest/{deploymentId}/runtime/listener/{listernname} - [POST] - registers new listener where listername is the FQCN    
 /rest/{deploymentId}/runtime/handlers - [GET] - returns all work item handlers registered on given runtime    
