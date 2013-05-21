@@ -1,24 +1,45 @@
+
     http://server.address:port/{application-id}/rest/
        runtime
-          {id: [a-zA-Z0-9-]+}             // deploymentId
+          {id: [a-zA-Z0-9-:\\.]+}")       // deploymentId
+              execute                     * execute the given command [POST] 
               process
-                  {id: [a-zA-Z0-9-]+}
-                      start               * start process [POST]
+                  {id: [a-zA-Z0-9-:\\.]+}
+                      start               * start process [POST] (accepts query map params)
                   instance
-                      {id: \\d}           * process instance details [GET]
-                           signal         * signal event [POST]
+                      {id: [0-9]+}        * process instance details [GET]
+                           start          * start process instance [POST]
+                           signal         * signal event [POST] (accepts query map params)
                            abort          * abort process instance [POST]
               signal                      
-                  {id: [a-zA-Z0-9-]+}     * signal event [POST]
+                  {id: [a-zA-Z0-9-]+}     * signal event [POST] (accepts query map params)
               workitem
-                  {id: \\d}
-                      complete            * complete work item [POST]
+                  {id: [0-9]+}
+                      complete            * complete work item [POST] (accepts query map params)
                       abort               * abort work item [POST]
-              execute                     * execute the given command [POST]
       
-       task                            * task query, params as url parameters [GET]
-           {id: \\d+}                  * task details [GET]
+       task
+           query                           * query tasks TaskSummary returned) [GET] 
+           execute                         * execute the given (task) command [POST] 
+           {id: \\d+}                      * return (jaxb) task [GET]
                activate                    * activate task (taskId as query param.. )
                claim                       * claim task [POST]
-               // etc..
-               execute                     * execute the given command [POST]
+               // etc.. (see below)
+
+## Additional explanations
+
+- Excute: 
+
+works on all commands, regardless of where (runtime/task) it's called
+
+- query param object formats    
+    - string, long, int
+
+- query map params
+
+- task opers supported
+
+    - "activate", "claim", "claimnextavailable", "complete", "delegate", "exit", "fail", "forward", "release", "resume", "skip", "start", "stop", "suspend", "nominate"
+
+- identity (auth) for task opers
+
