@@ -1,11 +1,13 @@
+The following schema lays out the current REST API available via kie-remote:
 
     http://server.address:port/{application-id}/rest/
        runtime
           {id: [a-zA-Z0-9-:\\.]+}")       // deploymentId
               execute                     * execute the given command [POST] 
               process
-                  {id: [a-zA-Z0-9-:\\.]+}
-                      start               * start process [POST] (accepts query map params)
+                  {id: [a-zA-Z0-9-:\\.]+} // process definition id
+                      start               * start process [POST] 
+                                            - accepts a key-value map
                   instance
                       {id: [0-9]+}        * process instance details [GET]
                            start          * start process instance [POST]
@@ -16,21 +18,75 @@
               workitem
                   {id: [0-9]+}
                       complete            * complete work item [POST] (accepts query map params)
+                                            - accepts a key-value map
                       abort               * abort work item [POST]
       
        task
            query                           * query tasks TaskSummary returned) [GET] 
            execute                         * execute the given (task) command [POST] 
            {id: \\d+}                      * return (jaxb) task [GET]
+                                             - operations below are case insensitive
                activate                    * activate task (taskId as query param.. )
                claim                       * claim task [POST]
-               // etc.. (see below)
+               claimnextavailable          * claim next available task [POST]
+               complete                    * complete task [POST]
+               delegate                    * delegate task [POST]
+               exit                        * exit task [POST]
+               fail                        * fail task [POST]
+               forward                     * forward task [POST]
+               release                     * release task [POST]
+               resume                      * resume task [POST]
+               skip                        * skip task [POST]
+               start                       * start task [POST]
+               stop                        * stop task [POST]
+               suspend                     * suspend task [POST]
+               nominate                    * nominate task [POST]
 
 ## Additional explanations
 
-- Excute: 
+#### Execute
 
-works on all commands, regardless of where (runtime/task) it's called
+While there is a runtime/{id}/execute and a task/execute method, both will take all types of
+commands. This is possible because execute takes a `JaxbCommandsRequest` object, which contains
+a list of (org.kie.api.command.)Command objects. The `JaxbCommandsRequest` has fields to store
+the proper deploymentId and processInstanceId information. 
+
+Of course, if you send a command that needs this information (deploymentId, for example) and don't
+fill it in, this will fail. 
+
+#### "object parameters"
+
+While REST obviously only takes Strings as input parameters, using the following notation will mean
+that the string is translated into a different type of object: 
+
+- \d+  : Long
+- \d+i : Integer
+- \d+l : Long
+
+#### "query map parameters"
+
+If you're interacting with a REST API call that would normally (when interacting the same operation
+on a local KieSession instance) take a Map<String, Object> instance, you can submit key-value pairs
+to the operation by passing a query param whose name starts with "map_". 
+
+For example, if you pass the query parameter "map_kEy=vAlue", then a Map<String, Object> will
+be created that contains the key value pair { "kEy" => "vAlue" }. "query map parameters" also the 
+"object parameter" syntax, so the following: 
+
+    map_age=5000
+
+will be translated into the key-value pair
+
+    { "age" => Long.parseLong("5000") }
+
+
+
+
+
+
+#### (Task) Query operation
+
+This Rest API 
 
 - query param object formats    
     - string, long, int
