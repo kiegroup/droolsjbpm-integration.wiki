@@ -7,7 +7,7 @@ The following schema lays out the current REST API available via kie-remote:
               process
                   {id: [a-zA-Z0-9-:\\.]+} // process definition id
                       start               * start process [POST] 
-                                            - accepts a key-value map
+                                            - accepts "query map parameters"
                   instance
                       {id: [0-9]+}        * process instance details [GET]
                            start          * start process instance [POST]
@@ -18,7 +18,7 @@ The following schema lays out the current REST API available via kie-remote:
               workitem
                   {id: [0-9]+}
                       complete            * complete work item [POST] (accepts query map params)
-                                            - accepts a key-value map
+                                            - accepts "query map parameters"
                       abort               * abort work item [POST]
       
        task
@@ -30,6 +30,7 @@ The following schema lays out the current REST API available via kie-remote:
                claim                       * claim task [POST]
                claimnextavailable          * claim next available task [POST]
                complete                    * complete task [POST]
+                                             - accepts "query map parameters"
                delegate                    * delegate task [POST]
                exit                        * exit task [POST]
                fail                        * fail task [POST]
@@ -46,30 +47,30 @@ The following schema lays out the current REST API available via kie-remote:
 
 #### Execute
 
-While there is a runtime/{id}/execute and a task/execute method, both will take all types of
+While there is a `runtime/{id}/execute` *and* a `task/execute` method, both will take all types of
 commands. This is possible because execute takes a `JaxbCommandsRequest` object, which contains
-a list of (org.kie.api.command.)Command objects. The `JaxbCommandsRequest` has fields to store
-the proper deploymentId and processInstanceId information. 
+a list of `(org.kie.api.command.)Command` objects. The `JaxbCommandsRequest` has fields to store
+the proper `deploymentId` and processInstanceId information. 
 
-Of course, if you send a command that needs this information (deploymentId, for example) and don't
+Of course, if you send a command that needs this information (`deploymentId`, for example) and don't
 fill it in, this will fail. 
 
 #### "object parameters"
 
-While REST obviously only takes Strings as input parameters, using the following notation will mean
-that the string is translated into a different type of object: 
+While REST obviously only takes Strings as input parameters, using the following notation for
+query parameters will mean that the string is translated into a different type of object: 
 
-- \d+  : Long
-- \d+i : Integer
-- \d+l : Long
+- `\d+`  : Long
+- `\d+i` : Integer
+- `\d+l` : Long
 
 #### "query map parameters"
 
 If you're interacting with a REST API call that would normally (when interacting the same operation
 on a local KieSession instance) take a Map<String, Object> instance, you can submit key-value pairs
-to the operation by passing a query param whose name starts with "map_". 
+to the operation by passing a query param whose name starts with "`map_.". 
 
-For example, if you pass the query parameter "map_kEy=vAlue", then a Map<String, Object> will
+For example, if you pass the query parameter "`map_kEy=vAlue`", then a Map<String, Object> will
 be created that contains the key value pair { "kEy" => "vAlue" }. "query map parameters" also the 
 "object parameter" syntax, so the following: 
 
@@ -78,11 +79,6 @@ be created that contains the key value pair { "kEy" => "vAlue" }. "query map par
 will be translated into the key-value pair
 
     { "age" => Long.parseLong("5000") }
-
-
-
-
-
 
 #### (Task) Query operation
 
