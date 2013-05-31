@@ -80,18 +80,27 @@ will be translated into the key-value pair
 
     { "age" => Long.parseLong("5000") }
 
-#### (Task) Query operation
 
-This Rest API 
+## The (Task) Query operation
 
-- query param object formats    
-    - string, long, int
+The `task/query` GET rest call takes the following query parameters: 
 
-- query map params
+The following parameters may be entered multiple times. The results will be placed in an union (OR): 
 
-- task opers supported
+- "workItemId"
+- "taskId"
+- "businessAdministrator"
+- "potentialOwner"
+- "taskOwner"
+- "processInstanceId"
 
-    - "activate", "claim", "claimnextavailable", "complete", "delegate", "exit", "fail", "forward", "release", "resume", "skip", "start", "stop", "suspend", "nominate"
+The "status" parameter can also be entered multiple times, but is used slightly differently: 
 
-- identity (auth) for task opers
+- The available values for the status query are the following (case *sensitive*, at the moment): 
+
+    Created, Ready, Reserved, InProgress, Suspended, Completed, Failed, Error, Exited, Obsolete
+
+  These values correspond to the values of the enum `org.kie.api.task.model.Status`. 
+- The query will retrieve the *union* (OR) of all tasks that have the statuses passed. 
+- The 
 
