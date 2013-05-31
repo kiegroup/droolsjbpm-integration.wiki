@@ -96,7 +96,8 @@ The following parameters may be entered multiple times. The results will be plac
 
 The "status" parameter can also be entered multiple times, but is used slightly differently: 
 
-- The available values for the status query are the following (case *sensitive*, at the moment):    
+- The available values for the status query are the following (case *sensitive*, at the moment):
+    
         Created, Ready, Reserved, InProgress, Suspended, Completed, Failed, Error, Exited, Obsolete
   These values correspond to the values of the enum `org.kie.api.task.model.Status`. 
 - The query will retrieve the *union* (OR) of all tasks that have the statuses passed. 
