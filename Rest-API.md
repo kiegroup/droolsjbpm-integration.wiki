@@ -50,7 +50,7 @@ The following schema lays out the current REST API available via kie-remote:
 While there is a `runtime/{id}/execute` *and* a `task/execute` method, both will take all types of
 commands. This is possible because execute takes a `JaxbCommandsRequest` object, which contains
 a list of `(org.kie.api.command.)Command` objects. The `JaxbCommandsRequest` has fields to store
-the proper `deploymentId` and processInstanceId information. 
+the proper `deploymentId` and `processInstanceId` information. 
 
 Of course, if you send a command that needs this information (`deploymentId`, for example) and don't
 fill it in, this will fail. 
@@ -85,48 +85,48 @@ will be translated into the key-value pair
 
 - The `task/query` GET rest call takes the following query parameters: 
 
-  - workItemId
-  - taskId
-  - businessAdministrator
-  - potentialOwner
-  - status
-  - taskOwner
-  - processInstanceId
-  - language
+  - `workItemId`
+  - `taskId`
+  - `businessAdministrator`
+  - `potentialOwner`
+  - `status`
+  - `taskOwner`
+  - `processInstanceId`
+  - `language`
   
 - At the moment, interpretation of these parameters is case *sensitive*.
 - The following combinations of parameters will be processed: 
 
-  - workItemId
-  - taskId
-  - processInstanceId
-  - processInstanceId, status
-  - businessAdministrator, language 
-  - potentialOwner, language
-  - potentialOwner, language, status
-  - taskOwner, language
-  - taskOwner, language, status
+  - `workItemId`
+  - `taskId`
+  - `processInstanceId`
+  - `processInstanceId`, `status`
+  - `businessAdministrator`, `language` 
+  - `potentialOwner`, `language`
+  - `potentialOwner`, `language`, `status`
+  - `taskOwner`, `language`
+  - `taskOwner`, `language`, `status`
   
-- If the language parameter is not submitted, but is required for a combinate, "en-UK" will be used
+- If the `language` parameter is not submitted, but is required for a combinate, "en-UK" will be used
   as the default.
-- The language parameter may not be submitted more than once.
+- The `language` parameter may not be submitted more than once.
 
 - If the following parameters are entered multiple times, a union of the results will be returned:
 
-  - workItemId
-  - taskId
-  - businessAdministrator
-  - potentialOwner
-  - taskOwner
-  - processInstanceId
+  - `workItemId`
+  - `taskId`
+  - `businessAdministrator`
+  - `potentialOwner`
+  - `taskOwner`
+  - `processInstanceId`
 
-The "status" parameter can also be entered multiple times, but is used slightly differently: 
+The "`status`" parameter can also be entered multiple times, but is used slightly differently: 
 
-- The available values for the status query are the following (case *sensitive*, at the moment):
+- The available values for the `status` query are the following (case *sensitive*, at the moment):
     
         Created, Ready, Reserved, InProgress, Suspended, Completed, Failed, Error, Exited, Obsolete
   These values correspond to the values of the enum `org.kie.api.task.model.Status`. 
-- The query will retrieve the *union* (OR) of all tasks that have the statuses passed. 
+- The query will retrieve the *union* (OR) of all tasks that have the `status`es passed. 
 - However, 
 - However, this 
 
