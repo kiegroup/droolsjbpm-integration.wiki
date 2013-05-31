@@ -104,11 +104,12 @@ will be translated into the key-value pair
   - `potentialOwner`, `language`, `status`
   - `taskOwner`, `language`
   - `taskOwner`, `language`, `status`
-  
+- Queries that do not fit into one of the combinations listed above, will return an *empty* list.   
 - If the `language` parameter is not submitted, but is required for a combinate, "en-UK" will be used
   as the default.
 - The `language` parameter may not be submitted more than once.
-- If the following parameters are entered multiple times, a union of the results will be returned:
+- If the following parameters are entered multiple times, a union of the results (see combinations
+  listed above) will be returned:
   - `workItemId`
   - `taskId`
   - `businessAdministrator`
