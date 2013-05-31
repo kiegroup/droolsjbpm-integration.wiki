@@ -84,7 +84,6 @@ will be translated into the key-value pair
 ## The (Task) Query operation
 
 - The `task/query` GET rest call takes the following query parameters: 
-
   - `workItemId`
   - `taskId`
   - `businessAdministrator`
@@ -96,7 +95,6 @@ will be translated into the key-value pair
   
 - At the moment, interpretation of these parameters is case *sensitive*.
 - The following combinations of parameters will be processed: 
-
   - `workItemId`
   - `taskId`
   - `processInstanceId`
@@ -110,24 +108,20 @@ will be translated into the key-value pair
 - If the `language` parameter is not submitted, but is required for a combinate, "en-UK" will be used
   as the default.
 - The `language` parameter may not be submitted more than once.
-
 - If the following parameters are entered multiple times, a union of the results will be returned:
-
   - `workItemId`
   - `taskId`
   - `businessAdministrator`
   - `potentialOwner`
   - `taskOwner`
   - `processInstanceId`
-
 - The `status` parameter can also be entered multiple times, but is used slightly differently: 
-
   - The available values for the `status` query are the following (case *sensitive*, at the moment):
     
         Created, Ready, Reserved, InProgress, Suspended, Completed, Failed, Error, Exited, Obsolete
     These values correspond to the values of the enum `org.kie.api.task.model.Status`. 
   - The query will retrieve the *union* (OR) of all tasks that have the `status`es passed. 
-  - However, when the list of `status`es is used in a query, the results returned are 
+  - However, when the list of `status`es is used in a query, the results returned are: 
         - an *intersection* of 
             - the union of tasks that have the status listed 
             - with the union of the tasks that satisfy the other query criteria listed.
