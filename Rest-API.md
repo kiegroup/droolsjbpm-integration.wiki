@@ -120,13 +120,15 @@ will be translated into the key-value pair
   - `taskOwner`
   - `processInstanceId`
 
-The "`status`" parameter can also be entered multiple times, but is used slightly differently: 
+- The `status` parameter can also be entered multiple times, but is used slightly differently: 
 
-- The available values for the `status` query are the following (case *sensitive*, at the moment):
+  - The available values for the `status` query are the following (case *sensitive*, at the moment):
     
         Created, Ready, Reserved, InProgress, Suspended, Completed, Failed, Error, Exited, Obsolete
-  These values correspond to the values of the enum `org.kie.api.task.model.Status`. 
-- The query will retrieve the *union* (OR) of all tasks that have the `status`es passed. 
-- However, 
-- However, this 
+    These values correspond to the values of the enum `org.kie.api.task.model.Status`. 
+  - The query will retrieve the *union* (OR) of all tasks that have the `status`es passed. 
+  - However, when the list of `status`es is used in a query, the results returned are 
+        - an *intersection* of 
+            - the union of tasks that have the status listed 
+            - with the union of the tasks that satisfy the other query criteria listed.
 
