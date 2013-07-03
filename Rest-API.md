@@ -17,7 +17,7 @@ The following schema lays out the current REST API available via kie-remote:
                   clear                       * clear/delete all (process/variable/node) instance logs [POST]
                   instance                    * get all process instance logs [GET]
                       {id: [0-9]+}            * get process instance log (// process instance id) [GET]
-                           subprocess         * get all subprocess instance logs [GET]
+                           child              * get all child process instance logs [GET]
                            node               * get all node instance logs [GET]
                               {id: [a-zA-Z0-9-:\\.]+}  // node id
                                               * get node instance log [GET] 
