@@ -1,6 +1,6 @@
 # Table of Contents
 
- - [URL layout](#url-layout)
+ - [URL layout](Rest-API#url-layout)
  - [Additional explanation](#additional-explanation)
 
 ## URL layout
