@@ -130,7 +130,9 @@ Pagination parameters can be given using the following parameters:
 If both a parameter and it's synonym are included in an URL, the longer version of the parameter
 will be used instead of the shorter version. 
 
-(For example, if you include page=3&p=8, then page number 3 will be returned.)
+For example, if you include "page=3&p=8" in your url, then page number 3 will be returned.
+
+When no pagination parameters (see above) are included, the results will *not* be paginated.
 
 
 ## The (Task) Query operation
