@@ -1,7 +1,7 @@
 # Table of Contents
 
- - [#additional-explanation](Additional explanation)
- - [#additional-explanation](Additional explanation)
+ - [URL layout](#url-layout)
+ - [Additional explanation](#additional-explanation)
 
 ## URL layout
 
