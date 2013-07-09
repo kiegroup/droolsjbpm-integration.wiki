@@ -1,3 +1,10 @@
+# Table of Contents
+
+ - [#additional-explanation](Additional explanation)
+ - [#additional-explanation](Additional explanation)
+
+## URL layout
+
 The following schema lays out the current REST API available via kie-remote:
 
     http://server.address:port/{application-id}/rest/
@@ -56,9 +63,9 @@ The following schema lays out the current REST API available via kie-remote:
                suspend                       * suspend task [POST]
                nominate                      * nominate task [POST]
 
-## Additional explanations
+## Additional explanation
 
-#### Execute
+#### Execute operation
 
 While there is a `runtime/{id}/execute` *and* a `task/execute` method, both will take all types of
 commands. This is possible because execute takes a `JaxbCommandsRequest` object, which contains
@@ -68,7 +75,7 @@ the proper `deploymentId` and `processInstanceId` information.
 Of course, if you send a command that needs this information (`deploymentId`, for example) and don't
 fill it in, this will fail. 
 
-#### "object parameters"
+#### Oject parameters
 
 While REST obviously only takes Strings as input parameters, using the following notation for
 query parameters will mean that the string is translated into a different type of object: 
@@ -77,7 +84,7 @@ query parameters will mean that the string is translated into a different type o
 - `\d+i` : Integer
 - `\d+l` : Long
 
-#### "query map parameters"
+#### Query map parameters
 
 If you're interacting with a REST API call that would normally (when interacting the same operation
 on a local KieSession instance) take a Map<String, Object> instance, you can submit key-value pairs
