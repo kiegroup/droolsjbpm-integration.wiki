@@ -140,3 +140,30 @@ will be translated into the key-value pair
             - the union of tasks that have the status listed 
             - with the union of the tasks that satisfy the other query criteria listed.
 
+## Pagination
+
+The following methods will take query parameters in order to "paginate" the results of the
+operation: 
+
+    /task/query
+    /history/instance
+    /history/instance/{id: [0-9]+}
+    /history/instance/{id: [0-9]+}/child
+    /history/instance/{id: [0-9]+}/node
+    /history/instance/{id: [0-9]+}/node/{id: [a-zA-Z0-9-:\\.]+}
+    /history/instance/{id: [0-9]+}/variable/
+    /history/instance/{id: [0-9]+}/variable/{id: [a-zA-Z0-9-:\\.]+}
+    /history/process/{id: [a-zA-Z0-9-:\\.]+}
+
+Pagination parameters can be given using the following parameters: 
+
+    page        This the page number requested. The default value is 1. 
+    p           This is a synonym for the above "page" parameter.
+    pageSize    This is the number of elements per page to return. The default value is 10.
+    s           This is a synonym for the above "pageSize" parameter.
+
+If both a parameter and it's synonym are included in an URL, the longer version of the parameter
+will be used instead of the shorter version. 
+
+(For example, if you include page=3&p=8, then page number 3 will be returned.)
+
