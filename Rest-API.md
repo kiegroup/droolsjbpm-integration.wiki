@@ -150,8 +150,9 @@ For example, if you include "page=3&p=8" in your url, then page number 3 will be
 
 When no pagination parameters (see above) are included, the results will *not* be paginated.
 
+## Task operations 
 
-## The (Task) Query operation
+#### The Query operation
 
 - The `task/query` GET rest call takes the following query parameters: 
   - `workItemId`
@@ -197,3 +198,31 @@ When no pagination parameters (see above) are included, the results will *not* b
             - the union of tasks that have the status listed 
             - with the union of the tasks that satisfy the other query criteria listed.
 
+#### Retrieving Task Content
+
+The `task/content/{contentId: \\d+}` and `task/{taskId: \\d+}/content` operations both return the
+serialized content associated with a task. 
+
+Content associated with a task is stored in the human-task database schema in serialized form. 
+Whether the content is a string (with xml content) or a (hash-)map with several different key-value
+pairs, this content is serialized using the protobuf based algorithm that jbpm uses. This
+serialization process is normally carried out by the static methods in the 
+`org.jbpm.services.task.utils.ContentMarshallerHelper` class. 
+
+However, clients that call the rest operations may not necessarily have access to this class, which
+is why the any objects present in the task content are first *deserialized* using the
+`ContentMarshallerHelper` class and then serialized using the normal Java serialization mechanism. 
+
+However, there are limits on what can be returned by these rest operations. Only the following
+objects can be returned by the task content operations:
+
+- Task content can be returned by get task content rest operations if the content is one of two
+  types of objects: 
+  - An instance of a class that implements the `Serializable` interface. 
+  - An instance of a Map<String, Object>, which only contains values that implement the
+    `Serializable` interface. 
+- Furthermore, for all instances of the `Serializable` interface mentioned above, these instances
+  must also: 
+      - NOT be an instance of a local class, an anonymous class or an array of a local or anonymous 
+        class
+      - be present in the class path of the server
