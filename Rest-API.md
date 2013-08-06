@@ -22,9 +22,16 @@ The following schema lays out the current REST API available via kie-remote:
                                                - accepts "query map parameters"
                   instance
                       {id: [0-9]+}            * process instance details (// process instance id) [GET]
-                           start              * start process instance [POST]
                            signal             * signal event [POST] (accepts query map params)
                            abort              * abort process instance [POST]
+                           variables          * get variables from process instance [GET]
+              signal                      
+                  {id: [a-zA-Z0-9-]+}         * signal event [POST] (accepts query map params)
+              workitem
+                  {id: [0-9]+}
+                      complete                * complete work item [POST] (accepts query map params)
+                                                - accepts "query map parameters"
+                      abort                   * abort work item [POST]
               history
                   clear                       * clear/delete all (process/variable/node) instance logs [POST]
                   instance                    * get all process instance logs [GET]
@@ -38,19 +45,23 @@ The following schema lays out the current REST API available via kie-remote:
                                               * get variable instance log [GET] 
                   process
                       {id: [a-zA-Z0-9-:\\.]+} * get process instance logs (// process  id) [GET]
-              signal                      
-                  {id: [a-zA-Z0-9-]+}         * signal event [POST] (accepts query map params)
-              workitem
-                  {id: [0-9]+}
-                      complete                * complete work item [POST] (accepts query map params)
+              withvars                          
+                  process
+                      {id: [a-zA-Z0-9-:\\.]+} // process definition id
+                          start               * start process [POST] 
                                                 - accepts "query map parameters"
-                      abort                   * abort work item [POST]
+                      instance
+                          {id: [0-9]+}        * process instance details (// process instance id) [GET]
+                               signal         * signal event [POST] (accepts query map params)
       
        task
-           query                             * query tasks TaskSummary returned) [GET] 
+           query                             * query tasks (TaskSummary list returned) [GET] 
+           content
+               {contentId: \\d+}             * return the (jaxb) content [GET]
            execute                           * execute the given (task) command [POST] 
-           {id: \\d+}                        * return (jaxb) task [GET]
-                                               - operations below are case insensitive
+           {taskId: \\d+}                    * return (jaxb) task [GET]
+
+                                             // [POST] operations
                activate                      * activate task (taskId as query param.. )
                claim                         * claim task [POST]
                claimnextavailable            * claim next available task [POST]
@@ -67,6 +78,9 @@ The following schema lays out the current REST API available via kie-remote:
                stop                          * stop task [POST]
                suspend                       * suspend task [POST]
                nominate                      * nominate task [POST]
+               
+                                             // [GET] operations
+               content                       * return (jaxb) content [GET]
 
 ## Additional explanation
 
