@@ -45,7 +45,9 @@ The following schema lays out the current REST API available via kie-remote:
                                               * get variable instance log [GET] 
                   process
                       {id: [a-zA-Z0-9-:\\.]+} * get process instance logs (// process  id) [GET]
-              withvars                          
+
+              withvars                        // The following operations return process instance 
+                                              // and process variable information
                   process
                       {id: [a-zA-Z0-9-:\\.]+} // process definition id
                           start               * start process [POST] 
@@ -59,7 +61,7 @@ The following schema lays out the current REST API available via kie-remote:
            content
                {contentId: \\d+}             * return the (jaxb) content [GET]
            execute                           * execute the given (task) command [POST] 
-           {taskId: \\d+}                    * return (jaxb) task [GET]
+           {taskId: \\d+}                    * return (jaxb represnation of the) task [GET]
 
                                              // [POST] operations
                activate                      * activate task (taskId as query param.. )
@@ -80,7 +82,7 @@ The following schema lays out the current REST API available via kie-remote:
                nominate                      * nominate task [POST]
                
                                              // [GET] operations
-               content                       * return (jaxb) content [GET]
+               content                       * return (jaxb represnation of the) task content [GET]
 
 ## Additional explanation
 
