@@ -6,7 +6,9 @@
    - [Object parameters](Rest-API#object-parameters)
    - [Query map parameters](Rest-API#query-map-parameters)
    - [Pagination](Rest-API#pagination)
- - [The (Task) query operation](Rest-API#the-task-query-operation)
+ - [Task operations](Rest-API#task-operations)
+   - [The Query Operation](Rest-API#the-query-operation)
+   - [Retrieving Task Content](Rest-API#retrieving-task-content)
 
 ## URL layout
 
