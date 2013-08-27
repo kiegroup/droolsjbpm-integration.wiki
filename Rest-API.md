@@ -72,9 +72,11 @@ The following schema lays out the current REST API available via kie-remote:
                complete                      * complete task [POST]
                                                - accepts "query map parameters"
                delegate                      * delegate task [POST]
+                                               - takes a "targetEntityId" query parameter
                exit                          * exit task [POST]
                fail                          * fail task [POST]
                forward                       * forward task [POST]
+                                               - takes a "targetEntityId" query parameter
                release                       * release task [POST]
                resume                        * resume task [POST]
                skip                          * skip task [POST]
@@ -82,6 +84,7 @@ The following schema lays out the current REST API available via kie-remote:
                stop                          * stop task [POST]
                suspend                       * suspend task [POST]
                nominate                      * nominate task [POST]
+                                               - takes "user" and "group" parameters
                
                                              // [GET] operations
                content                       * return (jaxb represnation of the) task content [GET]
