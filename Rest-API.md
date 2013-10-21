@@ -1,0 +1,239 @@
+# Table of Contents
+
+ - [URL layout](Rest-API#url-layout)
+ - [Additional general documentation](Rest-API#additional-explanation)
+   - [Execute operations](Rest-API#execute-operations)
+   - [Object parameters](Rest-API#object-parameters)
+   - [Query map parameters](Rest-API#query-map-parameters)
+   - [Pagination](Rest-API#pagination)
+ - [Task operations](Rest-API#task-operations)
+   - [The Query Operation](Rest-API#the-query-operation)
+   - [Retrieving Task Content](Rest-API#retrieving-task-content)
+
+## URL layout
+
+*//* MARCO: needs update (2013-10-21)
+
+The following schema lays out the current REST API available via kie-remote:
+
+    http://server.address:port/{application-id}/rest/
+       runtime
+          {id: [a-zA-Z0-9-:\\.]+}             // deploymentId
+              execute                         * execute the given command [POST] 
+              process
+                  {id: [a-zA-Z0-9-:\\.]+}     // process definition id
+                      start                   * start process [POST] 
+                                               - accepts "query map parameters"
+                  instance
+                      {id: [0-9]+}            * process instance details (// process instance id) [GET]
+                           signal             * signal event [POST] (accepts query map params)
+                           abort              * abort process instance [POST]
+                           variables          * get variables from process instance [GET]
+              signal                      
+                  {id: [a-zA-Z0-9-]+}         * signal event [POST] (accepts query map params)
+              workitem
+                  {id: [0-9]+}
+                      complete                * complete work item [POST] (accepts query map params)
+                                                - accepts "query map parameters"
+                      abort                   * abort work item [POST]
+              history
+                  clear                       * clear/delete all (process/variable/node) instance logs [POST]
+                  instance                    * get all process instance logs [GET]
+                      {id: [0-9]+}            * get process instance log (// process instance id) [GET]
+                           child              * get all child process instance logs [GET]
+                           node               * get all node instance logs [GET]
+                              {id: [a-zA-Z0-9-:\\.]+}  // node id
+                                              * get node instance log [GET] 
+                           variable           * get all variable instances [GET]
+                              {id: [a-zA-Z0-9-:\\.]+}  // variable id
+                                              * get variable instance log [GET] 
+                  process
+                      {id: [a-zA-Z0-9-:\\.]+} * get process instance logs (// process  id) [GET]
+
+              withvars                        // The following operations return process instance 
+                                              // and process variable information
+                  process
+                      {id: [a-zA-Z0-9-:\\.]+} // process definition id
+                          start               * start process [POST] 
+                                                - accepts "query map parameters"
+                      instance
+                          {id: [0-9]+}        * process instance details (// process instance id) [GET]
+                               signal         * signal event [POST] (accepts query map params)
+      
+       task
+           query                             * query tasks (TaskSummary list returned) [GET] 
+           content
+               {contentId: \\d+}             * return the (jaxb) content [GET]
+           execute                           * execute the given (task) command [POST] 
+           {taskId: \\d+}                    * return (jaxb represnation of the) task [GET]
+
+                                             // [POST] operations
+               activate                      * activate task (taskId as query param.. )
+               claim                         * claim task [POST]
+               claimnextavailable            * claim next available task [POST]
+               complete                      * complete task [POST]
+                                               - accepts "query map parameters"
+               delegate                      * delegate task [POST]
+                                               - takes a "targetEntityId" query parameter
+               exit                          * exit task [POST]
+               fail                          * fail task [POST]
+               forward                       * forward task [POST]
+                                               - takes a "targetEntityId" query parameter
+               release                       * release task [POST]
+               resume                        * resume task [POST]
+               skip                          * skip task [POST]
+               start                         * start task [POST]
+               stop                          * stop task [POST]
+               suspend                       * suspend task [POST]
+               nominate                      * nominate task [POST]
+                                               - takes "user" and "group" parameters
+               
+                                             // [GET] operations
+               content                       * return (jaxb represnation of the) task content [GET]
+
+## Additional explanation
+
+#### Execute operations
+
+While there is a `runtime/{id}/execute` *and* a `task/execute` method, both will take all types of
+commands. This is possible because execute takes a `JaxbCommandsRequest` object, which contains
+a list of `(org.kie.api.command.)Command` objects. The `JaxbCommandsRequest` has fields to store
+the proper `deploymentId` and `processInstanceId` information. 
+
+Of course, if you send a command that needs this information (`deploymentId`, for example) and don't
+fill it in, this will fail. 
+
+#### Oject parameters
+
+While REST obviously only takes Strings as input parameters, using the following notation for
+query parameters will mean that the string is translated into a different type of object: 
+
+- `\d+`  : Long
+- `\d+i` : Integer
+- `\d+l` : Long
+
+#### Query map parameters
+
+If you're interacting with a REST API call that would normally (when interacting the same operation
+on a local KieSession instance) take a Map<String, Object> instance, you can submit key-value pairs
+to the operation by passing a query param whose name starts with "`map_.". 
+
+For example, if you pass the query parameter "`map_kEy=vAlue`", then a Map<String, Object> will
+be created that contains the key value pair { "kEy" => "vAlue" }. "query map parameters" also the 
+"object parameter" syntax, so the following: 
+
+    map_age=5000
+
+will be translated into the key-value pair
+
+    { "age" => Long.parseLong("5000") }
+
+*//* MARCO: needs update (2013-10-21): list of operations that take these
+
+#### Pagination
+
+All operations which return a list of items can be provided with parameters in order to "paginate"
+the results. Pagination means that the results can be divided into a number of pages, each of 
+which contains the same number of items. If user needs results 10 to (and including) 19, then 
+the user can request the operation be paginated with page 2 and page size 10. 
+
+The first page is page 1, *not* page 0!
+
+The following methods will take query parameters in order to paginate the results of the
+operation: 
+
+    /task/query
+    /history/instance
+    /history/instance/{id: [0-9]+}
+    /history/instance/{id: [0-9]+}/child
+    /history/instance/{id: [0-9]+}/node
+    /history/instance/{id: [0-9]+}/node/{id: [a-zA-Z0-9-:\\.]+}
+    /history/instance/{id: [0-9]+}/variable/
+    /history/instance/{id: [0-9]+}/variable/{id: [a-zA-Z0-9-:\\.]+}
+    /history/process/{id: [a-zA-Z0-9-:\\.]+}
+
+Pagination parameters can be given using the following parameters: 
+
+    page        This the page number requested. The default value is 1. 
+    p           This is a synonym for the above "page" parameter.
+    pageSize    This is the number of elements per page to return. The default value is 10.
+    s           This is a synonym for the above "pageSize" parameter.
+
+If both a parameter and it's synonym are included in an URL, the longer version of the parameter
+will be used instead of the shorter version. 
+
+For example, if you include "page=3&p=8" in your url, then page number 3 will be returned.
+
+When no pagination parameters (see above) are included, the results will be paginated as folows: 
+
+- "Pages" will contain 10 items per page. 
+- The first page (e.g. the first 10 items), will be shown.
+
+## Task operations 
+
+#### The Query operation
+
+*//* MARCO: needs update (2013-10-21): rewrite to match new GetTasksByVariousFieldsCommand    
+*//* MARCO: update jbpm-human-task documentation
+
+- The `task/query` GET rest call takes the following query parameters: 
+  - `workItemId`
+  - `taskId`
+  - `businessAdministrator`
+  - `potentialOwner`
+  - `status`
+  - `taskOwner`
+  - `processInstanceId`
+and
+  - `union`
+  
+- At the moment, the name of the parameters is interpreted regardless of case, please
+make sure use the appropriate case for the values of the parameters. 
+
+- If the following parameters are entered multiple times, a union of the results (see combinations
+  listed above) will be returned:
+  - `workItemId`
+  - `taskId`
+  - `businessAdministrator`
+  - `potentialOwner`
+  - `taskOwner`
+  - `processInstanceId`
+- The `status` parameter can also be entered multiple times, but is used slightly differently: 
+  - The available values for the `status` query are the following (case *sensitive*, at the moment):
+    
+        Created, Ready, Reserved, InProgress, Suspended, Completed, Failed, Error, Exited, Obsolete
+    These values correspond to the values of the enum `org.kie.api.task.model.Status`. 
+  - The query will retrieve the *union* (OR) of all tasks that have the `status`es passed. 
+  - However, when the list of `status`es is used in a query, the results returned are: 
+        - an *intersection* of 
+            - the union of tasks that have the status listed 
+            - with the union of the tasks that satisfy the other query criteria listed.
+
+#### Retrieving Task Content
+
+The `task/content/{contentId: \\d+}` and `task/{taskId: \\d+}/content` operations both return the
+serialized content associated with a task. 
+
+Content associated with a task is stored in the human-task database schema in serialized form. 
+Whether the content is a string (with xml content) or a (hash-)map with several different key-value
+pairs, this content is serialized using the protobuf based algorithm that jbpm uses. This
+serialization process is normally carried out by the static methods in the 
+`org.jbpm.services.task.utils.ContentMarshallerHelper` class. 
+
+However, clients that call the rest operations may not necessarily have access to this class, which
+is why the any objects present in the task content are first *deserialized* using the
+`ContentMarshallerHelper` class and then serialized using the normal Java serialization mechanism. 
+
+However, there are limits on what can be returned by these rest operations. Only the following
+objects can be returned by the task content operations:
+
+- Task content can be returned by get task content rest operations if the content is one of two
+  types of objects: 
+  - An instance of a class that implements the `Serializable` interface. 
+  - An instance of a Map<String, Object>, which only contains values that implement the
+    `Serializable` interface. 
+- Furthermore, for all instances of the `Serializable` interface mentioned above, these instances
+  must also: 
+      - NOT be an instance of a local class, an anonymous class or an array of a local or anonymous 
+        class
+      - be present in the class path of the server
