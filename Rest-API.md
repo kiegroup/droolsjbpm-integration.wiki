@@ -12,6 +12,8 @@
 
 ## URL layout
 
+// MARCO: needs update (2013-10-21)
+
 The following schema lays out the current REST API available via kie-remote:
 
     http://server.address:port/{application-id}/rest/
@@ -126,6 +128,8 @@ will be translated into the key-value pair
 
     { "age" => Long.parseLong("5000") }
 
+// MARCO: needs update (2013-10-21): list of operations that take these
+
 #### Pagination
 
 All operations which return a list of items can be provided with parameters in order to "paginate"
@@ -168,6 +172,9 @@ When no pagination parameters (see above) are included, the results will be pagi
 ## Task operations 
 
 #### The Query operation
+
+// MARCO: needs update (2013-10-21): rewrite to match new GetTasksByVariousFieldsCommand
+// MARCO: update jbpm-human-task documentation
 
 - The `task/query` GET rest call takes the following query parameters: 
   - `workItemId`
