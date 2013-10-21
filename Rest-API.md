@@ -128,7 +128,14 @@ will be translated into the key-value pair
 
 #### Pagination
 
-The following methods will take query parameters in order to "paginate" the results of the
+All operations which return a list of items can be provided with parameters in order to "paginate"
+the results. Pagination means that the results can be divided into a number of pages, each of 
+which contains the same number of items. If user needs results 10 to (and including) 19, then 
+the user can request the operation be paginated with page 2 and page size 10. 
+
+The first page is page 1, *not* page 0!
+
+The following methods will take query parameters in order to paginate the results of the
 operation: 
 
     /task/query
@@ -153,7 +160,10 @@ will be used instead of the shorter version.
 
 For example, if you include "page=3&p=8" in your url, then page number 3 will be returned.
 
-When no pagination parameters (see above) are included, the results will *not* be paginated.
+When no pagination parameters (see above) are included, the results will be paginated as folows: 
+
+- "Pages" will contain 10 items per page. 
+- The first page (e.g. the first 10 items), will be shown.
 
 ## Task operations 
 
@@ -167,23 +177,12 @@ When no pagination parameters (see above) are included, the results will *not* b
   - `status`
   - `taskOwner`
   - `processInstanceId`
-  - `language`
+and
+  - `union`
   
-- At the moment, interpretation of these parameters is case *sensitive*.
-- The following combinations of parameters will be processed: 
-  - `workItemId`
-  - `taskId`
-  - `processInstanceId`
-  - `processInstanceId`, `status`
-  - `businessAdministrator`, `language` 
-  - `potentialOwner`, `language`
-  - `potentialOwner`, `language`, `status`
-  - `taskOwner`, `language`
-  - `taskOwner`, `language`, `status`
-- Queries that do not fit into one of the combinations listed above, will return an *empty* list.   
-- If the `language` parameter is not submitted, but is required for a combinate, "en-UK" will be used
-  as the default.
-- The `language` parameter may not be submitted more than once.
+- At the moment, the name of the parameters is interpreted regardless of case, please
+make sure use the appropriate case for the values of the parameters. 
+
 - If the following parameters are entered multiple times, a union of the results (see combinations
   listed above) will be returned:
   - `workItemId`
