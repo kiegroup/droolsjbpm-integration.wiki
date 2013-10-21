@@ -103,7 +103,7 @@ the proper `deploymentId` and `processInstanceId` information.
 Of course, if you send a command that needs this information (`deploymentId`, for example) and don't
 fill it in, this will fail. 
 
-#### Oject parameters
+#### Object parameters
 
 While REST obviously only takes Strings as input parameters, using the following notation for
 query parameters will mean that the string is translated into a different type of object: 
