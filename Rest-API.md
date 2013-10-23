@@ -19,79 +19,82 @@
 The following schema lays out the current REST API available via kie-remote:
 
     http://server.address:port/{application-id}/rest/
-       runtime
-          {id: [a-zA-Z0-9-:\\.]+}             // deploymentId
-              execute                         * execute the given command [POST] 
-              process
-                  {id: [a-zA-Z0-9-:\\.]+}     // process definition id
-                      start                   * start process [POST] 
+      runtime
+        {id: [a-zA-Z0-9-:\\.]+}             // {deploymentId}
+          execute                         * execute the given command [POST] 
+          process
+            {id: [a-zA-Z0-9-:\\.]+}     // {process definition id}
+              start                   * start process [POST] 
                                                - accepts "query map parameters"
-                  instance
-                      {id: [0-9]+}            * process instance details (// process instance id) [GET]
-                           signal             * signal event [POST] (accepts query map params)
-                           abort              * abort process instance [POST]
-                           variables          * get variables from process instance [GET]
-              signal                      
-                  {id: [a-zA-Z0-9-]+}         * signal event [POST] (accepts query map params)
-              workitem
-                  {id: [0-9]+}
-                      complete                * complete work item [POST] (accepts query map params)
-                                                - accepts "query map parameters"
-                      abort                   * abort work item [POST]
-              history
-                  clear                       * clear/delete all (process/variable/node) instance logs [POST]
-                  instance                    * get all process instance logs [GET]
-                      {id: [0-9]+}            * get process instance log (// process instance id) [GET]
-                           child              * get all child process instance logs [GET]
-                           node               * get all node instance logs [GET]
-                              {id: [a-zA-Z0-9-:\\.]+}  // node id
+            instance
+              {id: [0-9]+}            * process instance details (// {process instance id}) [GET]
+                signal             * signal event [POST] 
+                                                - accepts query map params
+                abort              * abort process instance [POST]
+                variables          * get variables from process instance [GET]
+            signal                          * signal event [POST] 
+                                                - accepts query map params
+            workitem
+              {id: [0-9]+}                * work item details (// {work item id}) [GET]
+                complete                * complete work item [POST]
+                                                - accepts query map parameters
+                abort                   * abort work item [POST]
+            history
+              clear                       * clear/delete all (process/variable/node) instance logs [POST]
+              instance                    * get all process instance logs [GET]
+                {id: [0-9]+}            * get process instance log (// {process instance id}) [GET]
+                  child              * get all child process instance logs [GET]
+                  node               * get all node instance logs [GET]
+                    {id: [a-zA-Z0-9-:\\.]+}  // {node id}
                                               * get node instance log [GET] 
-                           variable           * get all variable instances [GET]
-                              {id: [a-zA-Z0-9-:\\.]+}  // variable id
+                  variable           * get all variable instances [GET]
+                    {id: [a-zA-Z0-9-:\\.]+}  // {variable id}
                                               * get variable instance log [GET] 
-                  process
-                      {id: [a-zA-Z0-9-:\\.]+} * get process instance logs (// process  id) [GET]
+              process
+                {id: [a-zA-Z0-9-:\\.]+} * get process instance logs (// {process id}) [GET]
+              variable
+                {id: [a-zA-Z0-9-:\\.]+} * get variable instance log (// {variable id}) [GET]
+                      
 
-              withvars                        // The following operations return process instance 
-                                              // and process variable information
-                  process
-                      {id: [a-zA-Z0-9-:\\.]+} // process definition id
-                          start               * start process [POST] 
-                                                - accepts "query map parameters"
-                      instance
-                          {id: [0-9]+}        * process instance details (// process instance id) [GET]
-                               signal         * signal event [POST] (accepts query map params)
+            withvars                        // The following operations return process instance 
+                                              // as well as process variable information
+              process
+                {id: [a-zA-Z0-9-:\\.]+} // {process definition id}
+                  start               * start process [POST] 
+                                                - accepts query map parameters
+                instance
+                  {id: [0-9]+}        * process instance details (// {process instance id}) [GET]
+                    signal         * signal event [POST] 
+                                                - accepts query map parameters
       
-       task
-           query                             * query tasks (TaskSummary list returned) [GET] 
-           content
-               {contentId: \\d+}             * return the (jaxb) content [GET]
-           execute                           * execute the given (task) command [POST] 
-           {taskId: \\d+}                    * return (jaxb represnation of the) task [GET]
-
-                                             // [POST] operations
-               activate                      * activate task (taskId as query param.. )
-               claim                         * claim task [POST]
-               claimnextavailable            * claim next available task [POST]
-               complete                      * complete task [POST]
-                                               - accepts "query map parameters"
-               delegate                      * delegate task [POST]
+      task
+        query                             * query tasks (list of JAXB TaskSummary instances returned) [GET] 
+        content
+          {id: [0-9]+}                  * return the (jaxb) content [GET]
+        execute                           * execute the given (task) command [POST] 
+          {id: [0-9]+}                      * return (jaxb represnation of the) task // {task id} [GET]
+            activate                      * activate task (taskId as query param.. ) [POST] 
+            claim                         * claim task [POST]
+            claimnextavailable            * claim next available task [POST]
+            complete                      * complete task [POST]
+                                               - accepts query map parameters
+            delegate                      * delegate task [POST]
                                                - takes a "targetEntityId" query parameter
-               exit                          * exit task [POST]
-               fail                          * fail task [POST]
-               forward                       * forward task [POST]
+            exit                          * exit task [POST]
+            fail                          * fail task [POST]
+            forward                       * forward task [POST]
                                                - takes a "targetEntityId" query parameter
-               release                       * release task [POST]
-               resume                        * resume task [POST]
-               skip                          * skip task [POST]
-               start                         * start task [POST]
-               stop                          * stop task [POST]
-               suspend                       * suspend task [POST]
-               nominate                      * nominate task [POST]
+            release                       * release task [POST]
+            resume                        * resume task [POST]
+            skip                          * skip task [POST]
+            start                         * start task [POST]
+            stop                          * stop task [POST]
+            suspend                       * suspend task [POST]
+            nominate                      * nominate task [POST]
                                                - takes "user" and "group" parameters
                
                                              // [GET] operations
-               content                       * return (jaxb represnation of the) task content [GET]
+            content                       * return (jaxb represnation of the) task content [GET]
 
 ## Additional explanation
 
