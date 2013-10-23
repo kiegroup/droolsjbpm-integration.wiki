@@ -6,9 +6,11 @@
    - [Object parameters](Rest-API#object-parameters)
    - [Query map parameters](Rest-API#query-map-parameters)
    - [Pagination](Rest-API#pagination)
+   - [
  - [Task operations](Rest-API#task-operations)
    - [The Query Operation](Rest-API#the-query-operation)
    - [Retrieving Task Content](Rest-API#retrieving-task-content)
+ - [Operation details]
 
 ## URL layout
 
@@ -129,6 +131,18 @@ will be translated into the key-value pair
     { "age" => Long.parseLong("5000") }
 
 *//* MARCO: needs update (2013-10-21): list of operations that take these
+
+#### Accessing Per-Process-Instance Runtimes
+
+When working with the KIE Workbench, Red Hat JBoss BPM Suite, or jBPM Console, there are 3 different
+types of deployments possible: 
+
+- Singleton
+- Per Process Instance
+- Per Request
+
+The names of these deployments refer to how the KieSession (in which a jBPM process may be run) is
+handled. See the 
 
 #### Pagination
 
