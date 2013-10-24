@@ -300,12 +300,12 @@ First a few examples that show how the query operation works with various query 
             http://server:port/rest/task/query?status=created&status=ready&potentialOwner=bob&processInstanceId=201
 
       - So, this means that the following task summaries would be included: 
-          - process instance id = 201, potential owner `bob`, status `Ready`
-          - process instance id = 201, potential owner `bob`, status `Created`
+          - process instance id 201, potential owner `bob`, status `Ready`
+          - process instance id 201, potential owner `bob`, status `Created`
       - And the following task summaries will *not* be included: 
-          - process instance id = *183*, potential owner `bob`, status `Created`
-          - process instance id = 201, potential owner *`mary`* , status `Ready`
-          - process instance id = 201, potential owner `bob`, status *`Complete`*
+          - process instance id *183*, potential owner `bob`, status `Created`
+          - process instance id 201, potential owner `mary`, status `Ready`
+          - process instance id 201, potential owner `bob`, status *`Complete`*
 
 **Explanation**
 
