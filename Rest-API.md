@@ -267,11 +267,48 @@ make sure use the appropriate case for the *values* of the parameters.
 
 First a few examples that show how the query operation works with various query parameters: 
 
-  - This URL will retrieve the task summaries of all tasks that have a work item id of 3, 4, 
-    *or* 5.    
+  - This retrieves the task summaries of all tasks that have a work item id of 3, 4, *or* 5.    
 
         http://server:port/rest/task/query?workItemId=3&workItemId=4&workItemId=5
-  - This example will retrieve the task summaries of all tasks that have a work item id of 3, 4, 
+  - This will retrieve any task summaries for which the task id is 27 *and* the work item id is 11.
+
+        http://server:port/rest/task/query?workItemId=11&taskId=27
+
+  - This will retrieve any task summaries for which the task id is 27 *or* the work item id is 11.
+    Note that the `union` parameter is being used here so that the union of the two queries (the work
+    item id query and the task id query) is returned.
+
+        http://server:port/rest/task/query?workItemId=11&taskId=27&union=true
+
+  - This will retrieve any task summaries for which the status is `Created` *and* the potential
+    owner of the task is `Bob`. Note that the letter case for the status parameter value is case 
+    *in*sensitve. 
+
+        http://server:port/rest/task/query?status=creAted&potentialOwner=Bob
+
+  - This will return any task summaries for which the status is `Created` *and* the potential owner
+    of the task is `bob`. Note that the potential owner parameter is case *sensitive*. `bob` is not
+    the same user id as `Bob`! 
+
+        http://server:port/rest/task/query?status=created&potentialOwner=bob
+
+  - This will return any task summaries for which the status is `Created` *and* the potential owner
+    of the task is `bob`. Note that the potential owner parameter is case *sensitive*. `bob` is not
+    the same user id as `Bob`! 
+
+        http://server:port/rest/task/query?status=created&status=ready&potentialOwner=bob&processInstanceId=201
+
+      - This will return the *intersection* of the following 3 queries: 
+          - Task summaries for which the process instance id is 201
+          - Task summaries for which the potential owner is bob
+          - Task summaries for which the status is `Created` *or* `Ready`.
+      - So, this means that the following task summaries would be included: 
+          - process instance id = 201, potential owner bob, status `Ready`
+          - process instance id = 201, potential owner bob, status `Created`
+      - And the following task summaries will *not* be included: 
+          - process instance id = *183*, potential owner bob, status `Created`
+          - process instance id = 201, potential owner *mary*, status `Ready`
+          - process instance id = 201, potential owner *mary*, status *`Complete`*
 
 **Explanation**
 
