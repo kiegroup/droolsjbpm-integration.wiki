@@ -292,16 +292,13 @@ First a few examples that show how the query operation works with various query 
 
         http://server:port/rest/task/query?status=created&potentialOwner=bob
 
-  - This will return any task summaries for which the status is `Created` *and* the potential owner
-    of the task is `bob`. Note that the potential owner parameter is case *sensitive*. `bob` is not
-    the same user id as `Bob`! 
+  - This will return the *intersection* of the following 3 queries: 
+      - Task summaries for which the process instance id is 201
+      - Task summaries for which the potential owner is bob
+      - Task summaries for which the status is `Created` *or* `Ready`.
 
         http://server:port/rest/task/query?status=created&status=ready&potentialOwner=bob&processInstanceId=201
 
-      - This will return the *intersection* of the following 3 queries: 
-          - Task summaries for which the process instance id is 201
-          - Task summaries for which the potential owner is bob
-          - Task summaries for which the status is `Created` *or* `Ready`.
       - So, this means that the following task summaries would be included: 
           - process instance id = 201, potential owner bob, status `Ready`
           - process instance id = 201, potential owner bob, status `Created`
