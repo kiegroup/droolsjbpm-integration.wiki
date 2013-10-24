@@ -1,7 +1,6 @@
 The master/original for this documentation can be found in the [droolsjbpm/droolsjbpm-integration]
 (https://github.com/droolsjbpm/droolsjbpm-integration/) repository:
 [here](https://github.com/droolsjbpm/droolsjbpm-integration/wiki/Rest-API)
-
 # Table of Contents
 
  - [URL layout](Rest-API#url-layout)
