@@ -246,9 +246,6 @@ based on all processes instances, active or not.
 
 #### The Query operation
 
-*//* MARCO: needs update (2013-10-21): rewrite to match new GetTasksByVariousFieldsCommand    
-*//* MARCO: update jbpm-human-task documentation
-
 - The `/task/query` GET rest call takes the following query parameters: 
   - `workItemId`
   - `taskId`
@@ -321,7 +318,7 @@ First a few examples that show how the query operation works with various query 
 
 #### Retrieving Task Content
 
-The `task/content/{contentId: \\d+}` and `task/{taskId: \\d+}/content` operations both return the
+The `task/content/{contentId}` and `task/{taskId}/content` operations both return the
 serialized content associated with a task. 
 
 Content associated with a task is stored in the human-task database schema in serialized form. 
