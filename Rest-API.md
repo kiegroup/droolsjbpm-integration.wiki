@@ -14,8 +14,6 @@
 
 ## URL layout
 
-*//* MARCO: needs update (2013-10-21)
-
 The following schema lays out the current REST API available via kie-remote:
 
     http://server.address:port/{application-id}/rest/
@@ -41,7 +39,7 @@ The following schema lays out the current REST API available via kie-remote:
                 abort                        * abort work item [POST]
             history
               clear                          * clear/delete all (process/variable/node) instance logs [POST]
-              instance                       * get all process instance logs [GET]
+              instances                      * get all process instance logs [GET]
                 {id: [0-9]+}                 * get process instance log (// {process instance id}) [GET]
                   child                      * get all child process instance logs [GET]
                   node                       * get all node instance logs [GET]
@@ -182,10 +180,6 @@ strategy with a deployment:
     /runtime/{deploymentId}/process/workitem/{workItemId}/abort
     /runtime/{deploymentId}/history/variable/{variableId}/instances
     /runtime/{deploymentId}/history/variable/{variableId}/value/{value}/instances
-    /task/{taskId}/complete
-    /task/{taskId}/exit
-    /task/{taskId}/fail
-    /task/{taskId}/skip
 
 #### Pagination
 
