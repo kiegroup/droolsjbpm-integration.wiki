@@ -304,7 +304,7 @@ First a few examples that show how the query operation works with various query 
           - process instance id = 201, potential owner `bob`, status `Created`
       - And the following task summaries will *not* be included: 
           - process instance id = *183*, potential owner `bob`, status `Created`
-          - process instance id = 201, potential owner *`mary`*, status `Ready`
+          - process instance id = 201, potential owner *`mary`* , status `Ready`
           - process instance id = 201, potential owner `bob`, status *`Complete`*
 
 **Explanation**
