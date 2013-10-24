@@ -236,8 +236,9 @@ information:
     /runtime/{deploymentId}/history/variable/{variableId}/value/{value}
     /runtime/{deploymentId}/history/variable/{variableId}/value/{value}/instances
 
-All 4 of these operations also take an additional query parameter: `activeProcesses`. If 
-`activeProcesses` is set to `true`, then the operation will only return results based on active
+All 4 of these operations also take an additional query parameter: `activeProcesses`. 
+
+If `activeProcesses` is set to `true`, then the operation will only return results based on active
 process instances. If `activeProcesses` is not set, or set to anything else, the results will be
 based on all processes instances, active or not. 
 
@@ -248,38 +249,32 @@ based on all processes instances, active or not.
 *//* MARCO: needs update (2013-10-21): rewrite to match new GetTasksByVariousFieldsCommand    
 *//* MARCO: update jbpm-human-task documentation
 
-- The `task/query` GET rest call takes the following query parameters: 
+- The `/task/query` GET rest call takes the following query parameters: 
   - `workItemId`
   - `taskId`
   - `businessAdministrator`
   - `potentialOwner`
-  - `status`
   - `taskOwner`
   - `processInstanceId`
+  - `status`
 and
   - `union`
   
-- At the moment, the name of the parameters is interpreted regardless of case, please
-make sure use the appropriate case for the values of the parameters. 
+- At the moment, although the name of a parameter is interpreted regardless of case, please
+make sure use the appropriate case for the *values* of the parameters. 
 
-- If the following parameters are entered multiple times, a union of the results (see combinations
-  listed above) will be returned:
-  - `workItemId`
-  - `taskId`
-  - `businessAdministrator`
-  - `potentialOwner`
-  - `taskOwner`
-  - `processInstanceId`
-- The `status` parameter can also be entered multiple times, but is used slightly differently: 
-  - The available values for the `status` query are the following (case *sensitive*, at the moment):
+**Examples**
+
+- First a few examples that show how the query operation works with various query parameters: 
+
+    http://server:port/rest/task/query?workItemId=3&workItemId=4&workItemId=5
+
+**Explanation**
+
+- The available (case insensitive) values for the `status` parameter are the following :
     
         Created, Ready, Reserved, InProgress, Suspended, Completed, Failed, Error, Exited, Obsolete
     These values correspond to the values of the enum `org.kie.api.task.model.Status`. 
-  - The query will retrieve the *union* (OR) of all tasks that have the `status`es passed. 
-  - However, when the list of `status`es is used in a query, the results returned are: 
-        - an *intersection* of 
-            - the union of tasks that have the status listed 
-            - with the union of the tasks that satisfy the other query criteria listed.
 
 #### Retrieving Task Content
 
