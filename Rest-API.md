@@ -8,6 +8,7 @@
    - [Accessing "Per Process Instance" Runtimes](Rest-API#accessing-per-process-instance-runtimes)
    - [Pagination](Rest-API#pagination)
  - [Runtime operations](Rest-API#runtime-operations)
+   - [History variable operations](Rest-API#history-variable-operations)
  - [Task operations](Rest-API#task-operations)
    - [The Query Operation](Rest-API#the-query-operation)
    - [Retrieving Task Content](Rest-API#retrieving-task-content)
@@ -225,7 +226,7 @@ When no pagination parameters (see above) are included, the results will be pagi
 
 ## Runtime operations 
 
-#### The History Variable operations
+#### History Variable operations
 
 There are 4 operations available to query history and process instances based on variable 
 information: 
