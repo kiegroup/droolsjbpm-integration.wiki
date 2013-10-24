@@ -1,12 +1,13 @@
 # Table of Contents
 
  - [URL layout](Rest-API#url-layout)
- - [Additional general documentation](Rest-API#additional-explanation)
+ - [Additional documentation](Rest-API#additional-explanation)
    - [Execute operations](Rest-API#execute-operations)
    - [Object parameters](Rest-API#object-parameters)
    - [Query map parameters](Rest-API#query-map-parameters)
    - [Accessing "Per Process Instance" Runtimes](Rest-API#accessing-per-process-instance-runtimes)
    - [Pagination](Rest-API#pagination)
+ - [Runtime operations](Rest-API#runtime-operations)
  - [Task operations](Rest-API#task-operations)
    - [The Query Operation](Rest-API#the-query-operation)
    - [Retrieving Task Content](Rest-API#retrieving-task-content)
@@ -101,18 +102,18 @@ The following schema lays out the current REST API available via kie-remote:
 
 #### Execute operations
 
-While there is a `runtime/{id}/execute` *and* a `task/execute` method, both will take all types of
-commands. This is possible because execute takes a `JaxbCommandsRequest` object, which contains
-a list of `(org.kie.api.command.)Command` objects. The `JaxbCommandsRequest` has fields to store
-the proper `deploymentId` and `processInstanceId` information. 
+While there is a `runtime/{id}/execute` *and* a `task/execute` method, both will take all types of 
+commands. This is possible because execute takes a `JaxbCommandsRequest` object, which contains a 
+list of `(org.kie.api.command.)Command` objects. The `JaxbCommandsRequest` has fields to store the 
+proper `deploymentId` and `processInstanceId` information. 
 
-Of course, if you send a command that needs this information (`deploymentId`, for example) and don't
-fill it in, this will fail. 
+Of course, if you send a command that needs this information (`deploymentId`, for example) and 
+don't fill it in, this will fail. 
 
 #### Object parameters
 
-While REST obviously only takes Strings as input parameters, using the following notation for
-query parameters will mean that the string is translated into a different type of object: 
+While REST obviously only takes Strings as input parameters, using the following notation for query 
+parameters will mean that the string is translated into a different type of object: 
 
 - `\d+`  : Long
 - `\d+i` : Integer
@@ -124,8 +125,8 @@ If you're interacting with a REST API call that would normally (when interacting
 on a local KieSession instance) take a Map<String, Object> instance, you can submit key-value pairs
 to the operation by passing a query param whose name starts with "`map_.". 
 
-For example, if you pass the query parameter "`map_kEy=vAlue`", then a Map<String, Object> will
-be created that contains the key value pair { "kEy" => "vAlue" }. "query map parameters" also use the 
+For example, if you pass the query parameter "`map_kEy=vAlue`", then a Map<String, Object> will be 
+created that contains the key value pair { "kEy" => "vAlue" }. "query map parameters" also use the 
 "object parameter" syntax, so the following: 
 
     map_age=5000
@@ -144,8 +145,8 @@ The following operations take query map parameters:
 
 #### Accessing "Per Process Instance" Runtimes
 
-When working with the KIE Workbench, Red Hat JBoss BPM Suite, or jBPM Console, there are 3 different
-types of deployments possible: 
+When working with the KIE Workbench, Red Hat JBoss BPM Suite, or jBPM Console, there are 3 
+different types of deployments possible: 
 
 - Singleton
 - Per Process Instance
@@ -158,8 +159,8 @@ If you've setup your deployment to be a Singleton or Per Request deployment, the
 additional parameters to interact with your deployment via the REST API. 
 
 However, if you've setup your deployment to be a Per Process Instance deployment, the REST API will
-need to know the process instance id in order to retrieve the KieSession instance. For some operations, 
-the process instance is already part of the URL, such as this GET operation:
+need to know the process instance id in order to retrieve the KieSession instance. For some 
+operations, the process instance is already part of the URL, such as this GET operation:
 
     /runtime/{deploymentId}/process/instnce/{processInstanceId}
 
@@ -184,9 +185,9 @@ strategy with a deployment:
 #### Pagination
 
 All operations which return a list of items can be provided with parameters in order to "paginate"
-the results. Pagination means that the results can be divided into a number of pages, each of 
-which contains the same number of items. If user needs results 10 to (and including) 19, then 
-the user can request the operation be paginated with page 2 and page size 10. 
+the results. Pagination means that the results can be divided into a number of pages, each of which 
+contains the same number of items. If user needs results 10 to (and including) 19, then the user 
+can request the operation be paginated with page 2 and page size 10. 
 
 The first page is page 1, *not* page 0!
 
@@ -194,14 +195,16 @@ The following methods will take query parameters in order to paginate the result
 operation: 
 
     /task/query
-    /history/instance
-    /history/instance/{id: [0-9]+}
-    /history/instance/{id: [0-9]+}/child
-    /history/instance/{id: [0-9]+}/node
-    /history/instance/{id: [0-9]+}/node/{id: [a-zA-Z0-9-:\\.]+}
-    /history/instance/{id: [0-9]+}/variable/
-    /history/instance/{id: [0-9]+}/variable/{id: [a-zA-Z0-9-:\\.]+}
-    /history/process/{id: [a-zA-Z0-9-:\\.]+}
+    /runtime/{deploymentId}/history/instance
+    /runtime/{deploymentId}/history/instance/{procInstid}
+    /runtime/{deploymentId}/history/instance/{procInstId}/child
+    /runtime/{deploymentId}/history/instance/{procInstId}/node
+    /runtime/{deploymentId}/history/instance/{procInstId}/node/{nodeId}
+    /runtime/{deploymentId}/history/variable/{variableId}
+    /runtime/{deploymentId}/history/variable/{variableId}/instances
+    /runtime/{deploymentId}/history/variable/{variableId}/value/{value}
+    /runtime/{deploymentId}/history/variable/{variableId}/value/{value}/instances
+    /runtime/{deploymentId}/history/process/{id: [a-zA-Z0-9-:\\.]+}
 
 Pagination parameters can be given using the following parameters: 
 
@@ -210,7 +213,7 @@ Pagination parameters can be given using the following parameters:
     pageSize    This is the number of elements per page to return. The default value is 10.
     s           This is a synonym for the above "pageSize" parameter.
 
-If both a parameter and it's synonym are included in an URL, the longer version of the parameter
+If both a parameter and it's synonym are included in an URL, the longer version of the parameter 
 will be used instead of the shorter version. 
 
 For example, if you include "page=3&p=8" in your url, then page number 3 will be returned.
@@ -219,6 +222,23 @@ When no pagination parameters (see above) are included, the results will be pagi
 
 - "Pages" will contain 10 items per page. 
 - The first page (e.g. the first 10 items), will be shown.
+
+## Runtime operations 
+
+#### The History Variable operations
+
+There are 4 operations available to query history and process instances based on variable 
+information: 
+
+    /runtime/{deploymentId}/history/variable/{variableId}
+    /runtime/{deploymentId}/history/variable/{variableId}/instances
+    /runtime/{deploymentId}/history/variable/{variableId}/value/{value}
+    /runtime/{deploymentId}/history/variable/{variableId}/value/{value}/instances
+
+All 4 of these operations also take an additional query parameter: `activeProcesses`. If 
+`activeProcesses` is set to `true`, then the operation will only return results based on active
+process instances. If `activeProcesses` is not set, or set to anything else, the results will be
+based on all processes instances, active or not. 
 
 ## Task operations 
 
