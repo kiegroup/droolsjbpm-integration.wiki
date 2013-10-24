@@ -5,8 +5,8 @@
    - [Execute operations](Rest-API#execute-operations)
    - [Object parameters](Rest-API#object-parameters)
    - [Query map parameters](Rest-API#query-map-parameters)
+   - [Accessing "Per Process Instance" Runtimes](Rest-API#accessing-per-process-instance-runtimes)
    - [Pagination](Rest-API#pagination)
-   - [
  - [Task operations](Rest-API#task-operations)
    - [The Query Operation](Rest-API#the-query-operation)
    - [Retrieving Task Content](Rest-API#retrieving-task-content)
@@ -142,7 +142,7 @@ The following operations take query map parameters:
     /task/{taskId}/complete
     /task/{taskId}/fail
 
-#### Accessing Per-Process-Instance Runtimes
+#### Accessing "Per Process Instance" Runtimes
 
 When working with the KIE Workbench, Red Hat JBoss BPM Suite, or jBPM Console, there are 3 different
 types of deployments possible: 
