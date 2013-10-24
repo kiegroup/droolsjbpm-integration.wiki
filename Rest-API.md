@@ -53,11 +53,11 @@ The following schema lays out the current REST API available via kie-remote:
               process
                 {id: [a-zA-Z0-9-:\\.]+}      * get process instance logs (// {process id}) [GET]
               variable
-                {id: [a-zA-Z0-9-:\\.]+}      * get variable instance log (// {variable id}) [GET]
-                  instances                  * get variable instance log (// {variable value}) [GET]
+                {id: [a-zA-Z0-9-:\\.]+}      * get variable instance log with this name (// {variable id}) [GET]
+                  instances                  * get process instance(s) in which variable is used [GET]
                   value    
-                    {id: [a-zA-Z0-9-:\\.]+}  * get variable instance log (// {variable value}) [GET]
-                      instances              * get variable instance log (// {variable value}) [GET]
+                    {id: [a-zA-Z0-9-:\\.]+}  * get variable instance log with this name and value (// {variable value}) [GET]
+                      instances              * get process instance(s) for which variable has this name and value [GET]
                       
 
             withvars                         // The following operations return process instance 
@@ -72,11 +72,11 @@ The following schema lays out the current REST API available via kie-remote:
                                                - accepts query map parameters
       
       task
+        execute                              * execute the given (task) command [POST] 
         query                                * query tasks (list of JAXB TaskSummary instances returned) [GET] 
         content
           {id: [0-9]+}                       * return the (jaxb) content [GET]
-        execute                              * execute the given (task) command [POST] 
-          {id: [0-9]+}                       * return (jaxb represnation of the) task // {task id} [GET]
+        {id: [0-9]+}                         * return (jaxb representation of the) task // {task id} [GET]
             activate                         * activate task (taskId as query param.. ) [POST] 
             claim                            * claim task [POST]
             claimnextavailable               * claim next available task [POST]
@@ -97,7 +97,7 @@ The following schema lays out the current REST API available via kie-remote:
             nominate                         * nominate task [POST]
                                                - takes "user" and "group" parameters
                
-            content                          * return (jaxb represnation of the) task content [GET]
+            content                          * return (jaxb representation of the) task content [GET]
 
 ## Additional explanation
 
@@ -127,7 +127,7 @@ on a local KieSession instance) take a Map<String, Object> instance, you can sub
 to the operation by passing a query param whose name starts with "`map_.". 
 
 For example, if you pass the query parameter "`map_kEy=vAlue`", then a Map<String, Object> will
-be created that contains the key value pair { "kEy" => "vAlue" }. "query map parameters" also the 
+be created that contains the key value pair { "kEy" => "vAlue" }. "query map parameters" also use the 
 "object parameter" syntax, so the following: 
 
     map_age=5000
@@ -136,7 +136,13 @@ will be translated into the key-value pair
 
     { "age" => Long.parseLong("5000") }
 
-*//* MARCO: needs update (2013-10-21): list of operations that take these
+The following operations take query map parameters: 
+
+    /runtime/{deploymentId}/process/{processDefId}/start
+    /runtime/{deploymentId}/workitem/{processItemId}/complete
+    /runtime/{deploymentId}/withvars/process/{processDefId}/start
+    /task/{taskId}/complete
+    /task/{taskId}/fail
 
 #### Accessing Per-Process-Instance Runtimes
 
@@ -147,8 +153,39 @@ types of deployments possible:
 - Per Process Instance
 - Per Request
 
-The names of these deployments refer to how the KieSession (in which a jBPM process may be run) is
-handled. See the 
+These refer to how the KieSession (in which a jBPM process may be run) is
+handled. 
+
+If you've setup your deployment to be a Singleton or Per Request deployment, then you won't need
+additional parameters to interact with your deployment via the REST API. 
+
+However, if you've setup your deployment to be a Per Process Instance deployment, the REST API will
+need to know the process instance id in order to retrieve the KieSession instance. For some operations, 
+the process instance is already part of the URL, such as this GET operation:
+
+    /runtime/{deploymentId}/process/instnce/{processInstanceId}
+
+However, for those operations for which the processInstanceId is not part of the URL, you will need
+to add a `runtimeProcInstId` query parameter to the URL in order to successfully complete the REST
+operation. For example: 
+
+    /runtime/{deploymentId}/workitem/12/abort?runtimeProcInstId=5
+
+In the above case, the REST operation aborts work item 12 associated with process instance 5. 
+
+The following operations require the `runtimeProcInstId` parameter when using a Per Process Instance
+strategy with a deployment: 
+
+    /runtime/{deploymentId}/process/signal
+    /runtime/{deploymentId}/process/workitem/{workItemId}
+    /runtime/{deploymentId}/process/workitem/{workItemId}/complete
+    /runtime/{deploymentId}/process/workitem/{workItemId}/abort
+    /runtime/{deploymentId}/history/variable/{variableId}/instances
+    /runtime/{deploymentId}/history/variable/{variableId}/value/{value}/instances
+    /task/{taskId}/complete
+    /task/{taskId}/exit
+    /task/{taskId}/fail
+    /task/{taskId}/skip
 
 #### Pagination
 
