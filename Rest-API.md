@@ -307,6 +307,13 @@ First a few examples that show how the query operation works with various query 
 
 **Explanation**
 
+- When providing multiple instances of the same query parameter (for example, `taskId`), the
+  operation then searches for the union of all task summaries for which the query parameter criteria 
+  is true.
+- When providing multiple (different) query parameters (for example, `taskId` and `taskOwner`), the
+  intersection of the criteria is returned.  
+- By providing the `union=true` query parameter and value, the union of the criteria when providing 
+  multiple (different) query parameters will be returned. 
 - The available (case insensitive) values for the `status` parameter are the following :
     
         Created, Ready, Reserved, InProgress, Suspended, Completed, Failed, Error, Exited, Obsolete
