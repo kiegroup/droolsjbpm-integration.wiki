@@ -295,7 +295,7 @@ First a few examples that show how the query operation works with various query 
   - This will return the *intersection* of the following 3 queries: 
       - Task summaries for which the process instance id is 201
       - Task summaries for which the potential owner is `bob`
-      - Task summaries for which the status is `Created` *or* `Ready`.  
+      - Task summaries for which the status is `Created` *or* `Ready`.
 
             http://server:port/rest/task/query?status=created&status=ready&potentialOwner=bob&processInstanceId=201
 
