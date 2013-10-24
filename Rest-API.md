@@ -25,15 +25,15 @@ The following schema lays out the current REST API available via kie-remote:
           process
             {id: [a-zA-Z0-9-:\\.]+}          // {process definition id}
               start                          * start process [POST] 
-                                               - accepts "query map parameters"
+                                               - accepts query map parameters
             instance
               {id: [0-9]+}                   * process instance details (// {process instance id}) [GET]
                 signal                       * signal event [POST] 
-                                               - accepts query map params
+                                               - accepts query map parameters
                 abort                        * abort process instance [POST]
                 variables                    * get variables from process instance [GET]
             signal                           * signal event [POST] 
-                                               - accepts query map params
+                                               - accepts query map parameters
             workitem
               {id: [0-9]+}                   * work item details (// {work item id}) [GET]
                 complete                     * complete work item [POST]
@@ -73,10 +73,10 @@ The following schema lays out the current REST API available via kie-remote:
       
       task
         execute                              * execute the given (task) command [POST] 
-        query                                * query tasks (list of JAXB TaskSummary instances returned) [GET] 
         content
-          {id: [0-9]+}                       * return the (jaxb) content [GET]
-        {id: [0-9]+}                         * return (jaxb representation of the) task // {task id} [GET]
+          {id: [0-9]+}                       * return the (JAXB) content [GET]
+        query                                * query tasks (list of JAXB TaskSummary instances returned) [GET] 
+        {id: [0-9]+}                         * return (JAXB representation of the) task // {task id} [GET]
             activate                         * activate task (taskId as query param.. ) [POST] 
             claim                            * claim task [POST]
             claimnextavailable               * claim next available task [POST]
@@ -97,7 +97,7 @@ The following schema lays out the current REST API available via kie-remote:
             nominate                         * nominate task [POST]
                                                - takes "user" and "group" parameters
                
-            content                          * return (jaxb representation of the) task content [GET]
+            content                          * return (a JAXB representation of the) task content [GET]
 
 ## Additional explanation
 
