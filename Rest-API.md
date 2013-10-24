@@ -267,7 +267,9 @@ make sure use the appropriate case for the *values* of the parameters.
 
 - First a few examples that show how the query operation works with various query parameters: 
 
-    http://server:port/rest/task/query?workItemId=3&workItemId=4&workItemId=5
+        http://server:port/rest/task/query?workItemId=3&workItemId=4&workItemId=5
+    - This example will retrieve the task summaries of all tasks that have a work item id of 3, 4,
+      *or* 5.
 
 **Explanation**
 
