@@ -1,5 +1,9 @@
 # Table of Contents
 
+The master/original for this documentation can be found in the [droolsjbpm/droolsjbpm-integration]
+(https://github.com/droolsjbpm/droolsjbpm-integration/) repository:
+[here](https://github.com/droolsjbpm/droolsjbpm-integration/wiki/Rest-API)
+
  - [URL layout](Rest-API#url-layout)
  - [Additional documentation](Rest-API#additional-explanation)
    - [Execute operations](Rest-API#execute-operations)
@@ -12,7 +16,6 @@
  - [Task operations](Rest-API#task-operations)
    - [The Query Operation](Rest-API#the-query-operation)
    - [Retrieving Task Content](Rest-API#retrieving-task-content)
- - [Operation details]
 
 ## URL layout
 
