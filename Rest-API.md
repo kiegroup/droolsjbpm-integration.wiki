@@ -1,5 +1,7 @@
-The master/original for this documentation can be found here: 
-[droolsjbpm/droolsjbpm-integration/wiki/Rest-API](https://github.com/droolsjbpm/droolsjbpm-integration/wiki/Rest-API)
+For the most up-to-date documentation, please see [the latest Remote API chapter in the jBPM docs](http://docs.jboss.org/jbpm/v6.0.1/userguide/jBPMRemoteAPI.html)
+
+The following information may be outdated, and is only provided as a convienence:
+
 # Table of Contents
 
  - [URL layout](Rest-API#url-layout)
