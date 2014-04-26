@@ -1,3 +1,5 @@
+> [Wiki](Home) ▸ **Rest API**
+
 The master/original for this documentation can be found here: 
 [droolsjbpm/droolsjbpm-integration/wiki/Rest-API](https://github.com/droolsjbpm/droolsjbpm-integration/wiki/Rest-API)
 
