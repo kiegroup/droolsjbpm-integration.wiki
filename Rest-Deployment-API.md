@@ -3,7 +3,6 @@
  - [Introduction](Rest-Deployment-API#introduction)
  - [URL layout](Rest-Deployment-API#url-layout)
  - [Additional documentation](Rest-Deployment-API#additional-explanation)
-   - [String parameter constraints](Rest-Deployment-API#string-parameter-constraints)
 
 ## Introduction
 
@@ -91,42 +90,4 @@ The following schema lays out the REST API
               {file: [^\s\\/]+}     * [GET] Retrieves the content of a file in the jar
 
 ## Additional information
-
-#### deploymentId syntax
-
-A deploymentId should conform to the following syntax: 
-
-{groupId}:{artifactId}:{version}(:{kbaseName})(:{ksessionName})
-
-Where:
-- groupId, artifactId, version, kbaseName and ksessionName conform to JLS, 3.8, Identifiers.
-- groupId, artifactId and version are required
-- kbaseName and ksessionName are optional parts
-- The regular expression with regards to the deploymentId is the following
-
-    (\J\j*:){2,2}\J\j*(:(\J\j*)?(:(\J\j*)?)?)?
-
-where \J conforms to `Character.isJavaIdentifierStart(..)` and \j conforms to
-`Character.isJavaIdentifierPart(..)`. For example, the following strings would be acceptable, 
-and interpreted as indicated:
-
-    Group:Artifact:Version
-    Group:Artifact:Version:Kbase
-    Group:Artifact:Version:Kbase:Ksession
-    Group:Artifact:Version::Ksession
-    Group:Artifact:Version::
-
-The following strings are not acceptable: 
-
-- Missing artifact part
-
-    Group::Version
-
-- Missing version part
-
-    Group:Artifact::Kbase
-
-- Too many colons
-
-    Group:Artifact:Version:::
 
