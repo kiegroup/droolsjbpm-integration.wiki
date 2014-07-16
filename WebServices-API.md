@@ -2,7 +2,7 @@
 
 # Table of Contents
 
- - [Services layout](Rest-API#services-layout)
+ - [Services layout](WebServices-API#services-layout)
 
 ## Services layout
 
@@ -17,3 +17,5 @@ The following schema lays out the various WebServices and their interfaces:
               start                          * start process [POST] 
                                                - accepts query map parameters
             instance
+
+Last updated: `July 6, 2014`
