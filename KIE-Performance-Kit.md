@@ -10,8 +10,6 @@ Both scenario suites expect scenarios to be located in the package **"org.kie.pe
 
 ## Dependencies
 
-`
-
     <dependency>
         <groupId>org.kie</groupId>
         <artifactId>kie-performance-kit</artifactId>
@@ -25,11 +23,7 @@ Both scenario suites expect scenarios to be located in the package **"org.kie.pe
         <artifactId>metrics-jvm</artifactId>
     </dependency>
 
-`
-
 ## Plugin
-
-`
 
     <plugin>
         <groupId>org.codehaus.mojo</groupId>
@@ -45,8 +39,6 @@ Both scenario suites expect scenarios to be located in the package **"org.kie.pe
         </configuration>
     </plugin>
 
-`
-
 ## New Scenario
 
 Every scenario has to implement **IPerfTest** interface providing these operations:
@@ -55,12 +47,12 @@ Every scenario has to implement **IPerfTest** interface providing these operatio
 * **execute()** - the main part during which we measure the metrics (beware that it is usually run many times)
 * **close()** - method to release resources just once at the end of all executions of this scenario
 
-`    
+`
 
     public class LIntermediateSignalProcess implements IPerfTest {
     
     private JBPMController jc; // not available in kie-performance-kit but it is own management class (see jbpm-performance-tests in kie-tests)
-
+    
     private Timer startProcess;
     private Timer signalDuration;
     private Meter completedProcess;
