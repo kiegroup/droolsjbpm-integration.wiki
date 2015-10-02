@@ -31,7 +31,25 @@ Both scenario suites expect scenarios to be located in the package **"org.kie.pe
         <configuration>
             <executable>java</executable>
             <arguments>
+                <argument>-DprojectName=${projectName}</argument>
+                <argument>-Dsuite=${suite}</argument>
                 <argument>-Dscenario=${scenario}</argument>
+                <argument>-DstartScriptLocation=${startScriptLocation}</argument>
+                <argument>-DrunType=${runType}</argument>
+                <argument>-Dduration=${duration}</argument>
+                <argument>-Diterations=${iterations}</argument>
+                <argument>-DwarmUp=${warmUp}</argument>
+                <argument>-DwarmUpCount=${warmUpCount}</argument>
+                <argument>-DauditLogging=${auditLogging}</argument>
+                <argument>-Dthreads=${threads}</argument>
+                <argument>-DreporterType=${reporterType}</argument>
+                <argument>-Dperiodicity=${periodicity}</argument>
+                <argument>-DreportDataLocation=${reportDataLocation}</argument>
+                <argument>-Dmeasure=${measure}</argument>
+                <argument>-DperfRepo.host=${perfRepo.host}</argument>
+                <argument>-DperfRepo.urlPath=${perfRepo.urlPath}</argument>
+                <argument>-DperfRepo.username=${perfRepo.username}</argument>
+                <argument>-DperfRepo.password=${perfRepo.password}</argument>
                 <argument>-classpath</argument>
                 <classpath />
                 <argument>org.kie.perf.Executor</argument>
@@ -102,4 +120,9 @@ Every scenario has to implement **IPerfTest** interface providing these operatio
 
 `
 
-`June 23, 2015`
+## Real Usage
+
+* **[JBPM Engine Performance Tests](https://github.com/droolsjbpm/kie-tests/tree/master/performance-tests/jbpm-performance-tests)**
+* **[Remote Workbench Performance Tests](https://github.com/droolsjbpm/kie-tests/tree/master/performance-tests/remotewb-performance-tests)**
+
+`October 02, 2015`
